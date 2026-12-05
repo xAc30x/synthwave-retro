@@ -1,0 +1,5 @@
+{
+  "name": "synthwave-retro",
+  "owner": { "name": "xAc30x" },
+  "plugins": [{ "name": "synthwave-retro", "source": "./" }]
+}
