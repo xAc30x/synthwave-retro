@@ -82,9 +82,11 @@ const SOUND: ThemeSound = {
   },
 }
 
+// No blur behind the conversation: blurring the backdrop on every repaint
+// costs more than it adds. The tint alone keeps text readable over the scene.
 const BASE: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: SCENE_NAME, glass: { blur: 6, tint: '#120428', opacity: 0.7 } },
+  backdrop: { scene: SCENE_NAME, glass: { blur: 0, tint: '#120428', opacity: 0.7 } },
 }
 
 const STYLED: ThemeSetArgs = {
@@ -137,6 +139,6 @@ export const register: Register = on => {
 
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={SCENE} alt="A pixel-art neon sun setting behind mountains over a scrolling grid" />
+    return <Svg source={SCENE} alt="A pixel-art neon sun setting behind mountains over a neon grid" />
   })
 }

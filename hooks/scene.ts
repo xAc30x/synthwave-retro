@@ -1,9 +1,7 @@
 // The backdrop as pixel art: a 320 by 200 canvas, the size of an old
 // console screen, drawn with crisp square pixels. A banded sun sets behind
-// stepped mountains while a chunky grid scrolls toward the viewer. Motion
-// moves in whole steps, the way old sprites did, and each moving part has
-// a resting place in plain markup, so the scene reads as finished when
-// motion is reduced.
+// stepped mountains over a chunky neon grid. The scene is still: nothing
+// in it animates, so the backdrop costs nothing to keep on screen.
 
 const WIDTH = 320
 const HEIGHT = 200
@@ -52,14 +50,14 @@ function ridge(heights: readonly number[], fill: string): string {
   return `<path d="${d}V${HORIZON}Z" fill="${fill}"/>`
 }
 
-// [x, y, blink group]
-const STARS: readonly (readonly [number, number, number])[] = [
-  [18, 12, 0], [52, 34, 1], [88, 8, 2], [122, 26, 0], [204, 14, 1], [236, 40, 2],
-  [270, 10, 0], [300, 30, 1], [36, 58, 2], [282, 62, 0], [146, 46, 2], [184, 6, 1],
+// [x, y]
+const STARS: readonly (readonly [number, number])[] = [
+  [18, 12], [52, 34], [88, 8], [122, 26], [204, 14], [236, 40],
+  [270, 10], [300, 30], [36, 58], [282, 62], [146, 46], [184, 6],
 ]
 
 function stars(): string {
-  return STARS.map(([x, y, group]) => `<rect class="star g${group}" x="${x}" y="${y}" width="2" height="2"/>`).join('')
+  return STARS.map(([x, y]) => `<rect x="${x}" y="${y}" width="2" height="2"/>`).join('')
 }
 
 // Floor lines fanning out from the horizon's middle.
@@ -73,14 +71,13 @@ function rays(): string {
   return parts.join('')
 }
 
-// Horizontal floor lines, every 12 pixels, plus one spare row above the
-// horizon so the scroll loops without a jump.
+// Horizontal floor lines, every 12 pixels from the horizon down.
 const FLOOR_GAP = 12
 
 function floorLines(): string {
   const parts: string[] = []
 
-  for (let y = HORIZON - FLOOR_GAP; y <= HEIGHT; y += FLOOR_GAP) {
+  for (let y = HORIZON; y <= HEIGHT; y += FLOOR_GAP) {
     parts.push(`M0 ${y}H${WIDTH}`)
   }
 
@@ -88,26 +85,16 @@ function floorLines(): string {
 }
 
 export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
-<style>
-.star { fill: #f5d0ff; opacity: 0.8; animation: blink 3s steps(1, end) infinite; }
-.g1 { animation-delay: 1s; }
-.g2 { animation-delay: 2s; }
-.floor { animation: roll 2.4s steps(6, end) infinite; }
-@keyframes blink { 0% { opacity: 0.8; } 50% { opacity: 0.3; } 100% { opacity: 0.8; } }
-@keyframes roll { from { transform: translateY(0); } to { transform: translateY(${FLOOR_GAP}px); } }
-</style>
 <rect width="${WIDTH}" height="44" fill="#0d0221"/>
 <rect y="44" width="${WIDTH}" height="32" fill="#1b0838"/>
 <rect y="76" width="${WIDTH}" height="28" fill="#2e0f52"/>
 <rect y="104" width="${WIDTH}" height="26" fill="#4a1462"/>
-<g>${stars()}</g>
+<g fill="#f5d0ff" opacity="0.8">${stars()}</g>
 <g>${sunRows()}</g>
 ${ridge([12, 20, 28, 16, 32, 24, 8, 0, 0, 0, 0, 0, 0, 8, 24, 32, 20, 12, 16, 8], '#2a0b4a')}
 ${ridge([4, 8, 16, 8, 12, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 12, 8, 16, 8, 4], '#14052a')}
 <rect y="${HORIZON}" width="${WIDTH}" height="${HEIGHT - HORIZON}" fill="#0a0118"/>
 <path d="${rays()}" stroke="#ff2bd6" stroke-width="1" fill="none" opacity="0.7"/>
-<svg x="0" y="${HORIZON}" width="${WIDTH}" height="${HEIGHT - HORIZON}" viewBox="0 ${HORIZON} ${WIDTH} ${HEIGHT - HORIZON}" overflow="hidden">
-<path class="floor" d="${floorLines()}" stroke="#2de2e6" stroke-width="1" fill="none" opacity="0.75"/>
-</svg>
+<path d="${floorLines()}" stroke="#2de2e6" stroke-width="1" fill="none" opacity="0.75"/>
 <rect y="${HORIZON}" width="${WIDTH}" height="2" fill="#ff2bd6"/>
 </svg>`
