@@ -2,7 +2,7 @@
 
 A dark 8-bit / 16-bit synthwave theme for Claude.
 
-- A pixel-art backdrop: a banded neon sun setting behind stepped mountains, over a neon grid. The backdrop is still, with no looping animation, to keep it light on the app.
+- A pixel-art backdrop: a banded neon sun setting behind stepped mountains, over a neon grid. The backdrop is still and unblurred, with no looping animation, to keep it light on the app.
 - A small neon palette on night purple: magenta, cyan, yellow and green.
 - Message boxes with pixel-cut corners, hard drop shadows and monospace text.
 - Quiet chiptune cues for sending, tool calls, finishing, questions and errors. Sound plays only after you press the speaker button in the session's title bar.
